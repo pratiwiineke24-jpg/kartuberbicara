@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartu Berbicara - Games untuk Pasangan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .card-flip {
+            perspective: 1000px;
+        }
+        .card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-flip.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-purple-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-sm shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="text-3xl">💕</div>
+                    <h1 class="text-2xl font-bold text-purple-800">Kartu Berbicara</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#home" class="text-purple-700 hover:text-purple-900 font-medium">Beranda</a>
+                    <a href="#games" class="text-purple-700 hover:text-purple-900 font-medium">Games</a>
+                    <a href="#tips" class="text-purple-700 hover:text-purple-900 font-medium">Tips</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="py-20 px-6">
+        <div class="container mx-auto text-center">
+            <div class="floating mb-8">
+                <div class="text-8xl mb-4">💑</div>
+            </div>
+            <h2 class="text-5xl font-bold text-purple-800 mb-6">Kartu Berbicara untuk Pasangan</h2>
+            <p class="text-xl text-purple-600 mb-8 max-w-2xl mx-auto">
+                Perkuat hubungan Anda dengan games kartu interaktif yang dirancang khusus untuk membantu pasangan berkomunikasi lebih dalam dan bermakna.
+            </p>
+            <button onclick="scrollToGames()" class="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:from-pink-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                Mulai Bermain 🎮
+            </button>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games" class="py-16 px-6 bg-white/50">
+        <div class="container mx-auto">
+            <h3 class="text-4xl font-bold text-center text-purple-800 mb-12">Pilih Game Favorit Anda</h3>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <!-- Game 1: Pertanyaan Mendalam -->
+                <div class="bg-white rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-4xl mb-4 text-center">🤔</div>
+                    <h4 class="text-2xl font-bold text-purple-800 mb-4 text-center">Pertanyaan Mendalam</h4>
+                    <p class="text-gray-600 mb-6 text-center">Jelajahi pikiran dan perasaan pasangan dengan pertanyaan yang bermakna</p>
+                    <button onclick="startGame('deep')" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors font-semibold">
+                        Mulai Game
+                    </button>
+                </div>
+
+                <!-- Game 2: Kenangan Bersama -->
+                <div class="bg-white rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-4xl mb-4 text-center">📸</div>
+                    <h4 class="text-2xl font-bold text-purple-800 mb-4 text-center">Kenangan Bersama</h4>
+                    <p class="text-gray-600 mb-6 text-center">Berbagi dan mengenang momen-momen indah dalam hubungan</p>
+                    <button onclick="startGame('memory')" class="w-full bg-pink-600 text-white py-3 rounded-lg hover:bg-pink-700 transition-colors font-semibold">
+                        Mulai Game
+                    </button>
+                </div>
+
+                <!-- Game 3: Mimpi & Harapan -->
+                <div class="bg-white rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-4xl mb-4 text-center">⭐</div>
+                    <h4 class="text-2xl font-bold text-purple-800 mb-4 text-center">Mimpi & Harapan</h4>
+                    <p class="text-gray-600 mb-6 text-center">Diskusikan impian dan rencana masa depan bersama</p>
+                    <button onclick="startGame('dreams')" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition-colors font-semibold">
+                        Mulai Game
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game Area -->
+            <div id="gameArea" class="hidden">
+                <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-4xl mx-auto">
+                    <div class="flex justify-between items-center mb-8">
+                        <h4 id="gameTitle" class="text-3xl font-bold text-purple-800"></h4>
+                        <button onclick="endGame()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                    </div>
+                    
+                    <div class="text-center mb-8">
+                        <div id="cardCounter" class="text-lg text-purple-600 mb-4"></div>
+                        <div class="card-flip w-80 h-48 mx-auto cursor-pointer" onclick="flipCard()">
+                            <div class="card-inner relative w-full h-full">
+                                <div class="card-front absolute inset-0 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg">
+                                    <div class="text-center text-white">
+                                        <div class="text-4xl mb-2">💕</div>
+                                        <p class="text-lg font-semibold">Klik untuk membuka kartu</p>
+                                    </div>
+                                </div>
+                                <div class="card-back absolute inset-0 bg-white rounded-xl flex items-center justify-center shadow-lg border-2 border-purple-200">
+                                    <div class="text-center p-6">
+                                        <p id="cardQuestion" class="text-lg text-gray-800 leading-relaxed"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="nextCard()" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all font-semibold">
+                            Kartu Berikutnya
+                        </button>
+                        <button onclick="shuffleCards()" class="bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 transition-colors font-semibold">
+                            Acak Kartu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section id="tips" class="py-16 px-6">
+        <div class="container mx-auto">
+            <h3 class="text-4xl font-bold text-center text-purple-800 mb-12">Tips Bermain</h3>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white/80 rounded-xl p-6 shadow-lg">
+                    <div class="text-3xl mb-4">🎯</div>
+                    <h4 class="text-xl font-bold text-purple-800 mb-3">Fokus dan Dengarkan</h4>
+                    <p class="text-gray-700">Berikan perhatian penuh saat pasangan berbicara. Matikan gangguan dan fokus pada percakapan.</p>
+                </div>
+                
+                <div class="bg-white/80 rounded-xl p-6 shadow-lg">
+                    <div class="text-3xl mb-4">💝</div>
+                    <h4 class="text-xl font-bold text-purple-800 mb-3">Jujur dan Terbuka</h4>
+                    <p class="text-gray-700">Berbagi dengan jujur dan terbuka. Ini adalah ruang aman untuk mengekspresikan perasaan.</p>
+                </div>
+                
+                <div class="bg-white/80 rounded-xl p-6 shadow-lg">
+                    <div class="text-3xl mb-4">⏰</div>
+                    <h4 class="text-xl font-bold text-purple-800 mb-3">Luangkan Waktu</h4>
+                    <p class="text-gray-700">Jangan terburu-buru. Berikan waktu untuk merefleksikan dan merespons setiap pertanyaan.</p>
+                </div>
+                
+                <div class="bg-white/80 rounded-xl p-6 shadow-lg">
+                    <div class="text-3xl mb-4">🤗</div>
+                    <h4 class="text-xl font-bold text-purple-800 mb-3">Tanpa Penilaian</h4>
+                    <p class="text-gray-700">Terima jawaban pasangan tanpa menghakimi. Setiap orang memiliki perspektif yang berbeda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-purple-800 text-white py-12 px-6">
+        <div class="container mx-auto text-center">
+            <div class="text-4xl mb-4">💕</div>
+            <h4 class="text-2xl font-bold mb-4">Kartu Berbicara</h4>
+            <p class="text-purple-200 mb-6">Membangun hubungan yang lebih kuat melalui komunikasi yang bermakna</p>
+            <p class="text-purple-300 text-sm">© 2024 Kartu Berbicara. Dibuat dengan ❤️ untuk pasangan di seluruh dunia.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Game data
+        const gameData = {
+            deep: {
+                title: "Pertanyaan Mendalam 🤔",
+                questions: [
+                    "Apa yang paling kamu hargai dari hubungan kita?",
+                    "Ceritakan tentang momen ketika kamu merasa paling dicintai olehku.",
+                    "Apa ketakutan terbesar kamu dalam hidup?",
+                    "Bagaimana kamu ingin kita berkembang sebagai pasangan?",
+                    "Apa yang membuatmu jatuh cinta padaku?",
+                    "Ceritakan tentang mimpi yang belum pernah kamu ceritakan pada siapa pun.",
+                    "Apa yang paling kamu syukuri hari ini?",
+                    "Bagaimana kamu mengatasi stress dan apa yang bisa kulakukan untuk membantu?",
+                    "Apa tradisi baru yang ingin kita mulai bersama?",
+                    "Ceritakan tentang seseorang yang sangat berpengaruh dalam hidupmu."
+                ]
+            },
+            memory: {
+                title: "Kenangan Bersama 📸",
+                questions: [
+                    "Ceritakan tentang kencan pertama kita dari sudut pandangmu.",
+                    "Apa momen paling lucu yang pernah kita alami bersama?",
+                    "Kapan pertama kali kamu merasa 'ini orangnya'?",
+                    "Ceritakan tentang liburan terbaik yang pernah kita jalani.",
+                    "Apa hadiah terindah yang pernah kamu berikan atau terima dariku?",
+                    "Ingat tidak saat pertama kali kita bertengkar? Apa yang kita pelajari?",
+                    "Ceritakan momen ketika kamu merasa paling bangga padaku.",
+                    "Apa lagu yang selalu mengingatkanmu pada kita?",
+                    "Ceritakan tentang hari ketika kamu tahu kamu mencintaiku.",
+                    "Apa kebiasaan kecilku yang paling kamu suka?"
+                ]
+            },
+            dreams: {
+                title: "Mimpi & Harapan ⭐",
+                questions: [
+                    "Bagaimana kamu membayangkan hidup kita 10 tahun dari sekarang?",
+                    "Apa impian terbesar yang ingin kita wujudkan bersama?",
+                    "Tempat mana di dunia yang paling ingin kita kunjungi bersama?",
+                    "Bagaimana kita ingin dikenang sebagai pasangan?",
+                    "Apa yang ingin kamu pelajari atau capai tahun ini?",
+                    "Bagaimana kita bisa saling mendukung untuk mencapai mimpi masing-masing?",
+                    "Apa tradisi keluarga yang ingin kita ciptakan?",
+                    "Bagaimana kita ingin menghabiskan masa pensiun nanti?",
+                    "Apa legacy yang ingin kita tinggalkan untuk dunia?",
+                    "Ceritakan tentang rumah impian kita."
+                ]
+            }
+        };
+
+        let currentGame = null;
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let isCardFlipped = false;
+
+        function scrollToGames() {
+            document.getElementById('games').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function startGame(gameType) {
+            currentGame = gameType;
+            currentQuestions = [...gameData[gameType].questions];
+            currentIndex = 0;
+            isCardFlipped = false;
+            
+            document.getElementById('gameTitle').textContent = gameData[gameType].title;
+            document.getElementById('gameArea').classList.remove('hidden');
+            document.querySelector('.card-flip').classList.remove('flipped');
+            
+            updateCard();
+            document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateCard() {
+            document.getElementById('cardCounter').textContent = `Kartu ${currentIndex + 1} dari ${currentQuestions.length}`;
+            document.getElementById('cardQuestion').textContent = currentQuestions[currentIndex];
+        }
+
+        function flipCard() {
+            const card = document.querySelector('.card-flip');
+            card.classList.toggle('flipped');
+            isCardFlipped = !isCardFlipped;
+        }
+
+        function nextCard() {
+            if (currentIndex < currentQuestions.length - 1) {
+                currentIndex++;
+                document.querySelector('.card-flip').classList.remove('flipped');
+                isCardFlipped = false;
+                updateCard();
+            } else {
+                alert('🎉 Selamat! Anda telah menyelesaikan semua kartu dalam kategori ini. Coba kategori lain atau mulai ulang!');
+            }
+        }
+
+        function shuffleCards() {
+            for (let i = currentQuestions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentQuestions[i], currentQuestions[j]] = [currentQuestions[j], currentQuestions[i]];
+            }
+            currentIndex = 0;
+            document.querySelector('.card-flip').classList.remove('flipped');
+            isCardFlipped = false;
+            updateCard();
+        }
+
+        function endGame() {
+            document.getElementById('gameArea').classList.add('hidden');
+            currentGame = null;
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'989d0856947081c2',t:'MTc1OTY2ODQ5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
